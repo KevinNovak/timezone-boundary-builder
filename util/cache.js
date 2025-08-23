@@ -48,7 +48,7 @@ class FileCache extends BaseFileCache {
 }
 
 class FileLookupCache extends BaseFileCache {
-  calculate({ cacheKey, outputFilename, calculateFn, callback, returnFile, verbose }) {
+  calculate({ cacheKey, outputFilename, calculateFn, callback, returnFile, _verbose }) {
     const cacheVal = this.oldCache[cacheKey]
 
     const doCalc = () => {

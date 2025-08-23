@@ -567,13 +567,13 @@ function downloadOsmTimezoneBoundary(tzId, boundaryCallback) {
   // downloads are always after production zones, it is safe to copy an osm boundary because a
   // production one would've already been downloaded in the event it were deleted in order to force
   // the retrieval of a new zone.
-  fs.stat(boundaryFilename, (err, stats) => {
+  fs.stat(boundaryFilename, (err, _stats) => {
     if (!err) {
       // file found, initiate eventual callback
       return copyToOsmDownloadFolder()
     }
     // check for file in working dir
-    fs.stat(workingBoundaryFilename, (err, stats) => {
+    fs.stat(workingBoundaryFilename, (err, _stats) => {
       if (!err) {
         // file exists, copy over
         return fs.copyFile(workingBoundaryFilename, boundaryFilename, boundaryCallback)
@@ -676,7 +676,7 @@ function postProcessZone(geom, returnAsObject) {
     allPolygons = [geojson.coordinates]
   }
 
-  allPolygons.forEach((curPolygon, idx) => {
+  allPolygons.forEach((curPolygon, _idx) => {
     // remove any polygon with very small area
     const polygonFeature = polygon(curPolygon)
     const polygonArea = area.geometry(polygonFeature.geometry)
@@ -1003,7 +1003,7 @@ function validateTimezoneBoundaries(callback) {
                   }
 
                   let allOverlapsOk = true
-                  overlapsPolygons.forEach((polygon, idx) => {
+                  overlapsPolygons.forEach((polygon, _idx) => {
                     const bounds = bbox(polygon)
                     const polygonArea = area.geometry(polygon)
                     if (
@@ -1829,7 +1829,7 @@ const autoScript = {
 
 const overallProgress = new ProgressStats('Overall', Object.keys(autoScript).length)
 
-asynclib.auto(autoScript, function (err, results) {
+asynclib.auto(autoScript, function (err, _results) {
   console.log('done')
   if (err) {
     console.log('error!', err)
