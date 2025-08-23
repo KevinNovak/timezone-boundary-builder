@@ -17,7 +17,9 @@ class BaseFileCache {
       } else {
         try {
           this.oldCache = JSON.parse(data)
-        } catch (error) {}
+        } catch {
+          // Ignore
+        }
         cb()
       }
     })

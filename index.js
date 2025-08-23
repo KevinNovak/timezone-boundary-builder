@@ -109,7 +109,7 @@ function hashMd5(obj) {
 function loadJsonCacheSync(filename) {
   try {
     return JSON.parse(fs.readFileSync(filename, { encoding: 'utf-8' }))
-  } catch (err) {
+  } catch {
     // cache not found, return empty obj
     return {}
   }
@@ -906,7 +906,7 @@ const getZoneGeomHash = memoize(tzid => {
   const zoneFilename = getFinalTzOutputFilename(tzid)
   try {
     fs.statSync(zoneFilename)
-  } catch (err) {
+  } catch {
     return `${tzid}-filenotfound`
   }
   return `${tzid}-${hasha.fromFileSync(zoneFilename, { algorithm: 'md5' })}`
@@ -951,7 +951,7 @@ function validateTimezoneBoundaries(callback) {
             let intersects = false
             try {
               intersects = debugGeo('intersects', zoneGeom, compareZoneGeom)
-            } catch (e) {
+            } catch {
               console.warn(
                 'warning, encountered intersection error with zone ' + tzid + ' and ' + compareTzid
               )
